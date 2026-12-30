@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="da" data-region="DK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Danmark 2026 Medicintilskud &amp; CTR-beregner (Sundhedsloven § 146 &amp; § 150): 0/50/75/85/100 % trappe (22.596 kr. voksen / 27.653 kr. barn &lt;18, loft 4.850 kr.), tilskudspris vs. prisforskel og 1-årig CTR-periode — 100 % offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Medicintilskud &amp; CTR-beregner 2026 (DK · § 146)">
+  <meta property="og:description" content="Eksakt BigInt-beregner for dansk medicintilskud 2026, CTR-saldo, tilskudspris vs. prisforskel og henstandsordning offline.">
+  <title>Medicintilskud &amp; CTR-beregner 2026</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="DK">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-3Z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+          <strong id="appTitle" data-text="appTitle">Medicintilskud &amp; CTR-beregner</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">DK · 2026 § 146</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Switch language" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Share app link">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Bemærk: 2026-tilskudsgrænserne (01.01.–31.12.2026) udløber eller er udløbet. Fra 01.01.2027 gælder nye satser fra Lægemiddelstyrelsen (loft 4.975 kr.).</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Gemte data kunne ikke læses eller var ugyldige. Standardværdier er indlæst.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Nulstil gemte data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Der opstod en fejl. Nulstil indtastninger eller genindlæs siden.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Nulstil</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Sections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Resultat</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Indtastning</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Detaljer</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Din egenbetaling ved dette køb (2026)</span>
+          <span id="statusPill" class="status-pill" data-status="info">Under 100 %-grænsen</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">670,00 kr.</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">Tilskudspris 1.500,00 kr. · Offentligt tilskud 830,00 kr.</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barOopLabel">Egenbetaling nu</span>
+            <div class="bar-track"><span id="barOopFill" class="bar-fill is-winner"></span></div>
+            <strong id="barOopVal" class="bar-val num accent-text" dir="ltr">670,00 kr.</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barSubsidyLabel">Offentligt tilskud</span>
+            <div class="bar-track"><span id="barSubsidyFill" class="bar-fill is-info"></span></div>
+            <strong id="barSubsidyVal" class="bar-val num" dir="ltr">830,00 kr.</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNewCtrLabel">Ny CTR-saldo</span>
+            <div class="bar-track"><span id="barNewCtrFill" class="bar-fill is-net"></span></div>
+            <strong id="barNewCtrVal" class="bar-val num" dir="ltr">2.500,00 kr.</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barRemainLabel">Rest til 100 %</span>
+            <div class="bar-track"><span id="barRemainFill" class="bar-fill is-warn"></span></div>
+            <strong id="barRemainVal" class="bar-val num" dir="ltr">20.096,00 kr.</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiSubsidyLabel">Offentligt tilskud</span>
+            <strong id="subsidyOut" class="num accent-text" dir="ltr">830,00 kr.</strong>
+            <small id="subsidySub" class="cell-sub num" dir="ltr">Af 1.500,00 kr. tilskudspris</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiNewCtrLabel">Ny CTR-saldo</span>
+            <strong id="newCtrOut" class="num accent-text" dir="ltr">2.500,00 kr.</strong>
+            <small id="newCtrSub" class="cell-sub num" dir="ltr">Før køb: 1.000,00 kr.</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiBrandDiffLabel">Prisforskel (100 % selv)</span>
+            <strong id="brandDiffOut" class="num" dir="ltr">0,00 kr.</strong>
+            <small id="brandDiffSub" class="cell-sub num" dir="ltr">Indgår ikke i CTR</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRemainLabel">Rest til 100 %-grænse</span>
+            <strong id="remainOut" class="num" dir="ltr">20.096,00 kr.</strong>
+            <small id="remainSub" class="cell-sub num" dir="ltr">Grænse: 22.596,00 kr.</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">CTR-opgørelse (Sundhedsloven § 146 &amp; § 150)</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Aktiv regel</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowPeriodLabel">1-årig CTR-tilskudsperiode</td>
+                <td id="rowPeriodOut" class="num" dir="ltr">2026-01-10 – 2027-01-09</td>
+              </tr>
+              <tr>
+                <td data-text="rowOopBeforeLabel">Akk. egenbetaling før køb</td>
+                <td id="rowOopBeforeOut" class="num" dir="ltr">1.000,00 kr.</td>
+              </tr>
+              <tr>
+                <td data-text="rowOopAfterLabel">Akk. egenbetaling efter køb</td>
+                <td id="rowOopAfterOut" class="num" dir="ltr">1.670,00 kr.</td>
+              </tr>
+              <tr>
+                <td data-text="rowNextRateLabel">Tilskud på næste krone</td>
+                <td id="rowNextRateOut" class="num" dir="ltr">75 %</td>
+              </tr>
+              <tr>
+                <td data-text="rowHenstandLabel">Henstandsordning (est./md.)</td>
+                <td id="rowHenstandOut" class="num" dir="ltr">404,17 kr./md. (loft 4.850 kr.)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Kopiér oversigt</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Eksportér CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Udskriv A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Del</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Medtag scenarie</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">CTR-periode, saldo &amp; medicinkøb</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Nulstil</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Presets">
+          <button id="presetMidBtn" type="button" class="chip-btn is-active" data-text="presetMid">Voksen · trin</button>
+          <button id="presetBrandBtn" type="button" class="chip-btn" data-text="presetBrand">Prisforskel</button>
+          <button id="presetCapBtn" type="button" class="chip-btn" data-text="presetCap">100 % loft</button>
+          <button id="presetChildBtn" type="button" class="chip-btn" data-text="presetChild">Barn &lt; 18 år</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="ageGroupLabel">Alder ved start af CTR-periode (§ 146, stk. 4)</span>
+            <select id="ageGroupAtStartIn">
+              <option value="adult" data-text="ageAdultOption">18 år eller derover (0 % start)</option>
+              <option value="child" data-text="ageChildOption">Under 18 år (60 % start)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="periodStartLabel">Startdato for CTR-periode (ÅÅÅÅ-MM-DD)</span>
+            <input id="periodStartDateIn" type="date" min="2025-01-02" max="2026-12-31" value="2026-01-10">
+          </label>
+          <label class="field">
+            <span data-text="purchaseDateLabel">Købsdato i 2026 (ÅÅÅÅ-MM-DD)</span>
+            <input id="purchaseDateIn" type="date" min="2026-01-01" max="2026-12-31" value="2026-06-15">
+          </label>
+          <label class="field span-2">
+            <span data-text="priorCtrLabel">CTR-saldo før køb (kr.)</span>
+            <input id="priorCtrBalanceIn" type="text" inputmode="decimal" autocomplete="off" value="1000.00">
+          </label>
+          <label class="field">
+            <span data-text="tilskudsprisLabel">Tilskudspris — billigste (kr.)</span>
+            <input id="tilskudsprisIn" type="text" inputmode="decimal" autocomplete="off" value="1500.00">
+          </label>
+          <label class="field">
+            <span data-text="retailPriceLabel">Apotekets udsalgspris (kr.)</span>
+            <input id="retailPriceIn" type="text" inputmode="decimal" autocomplete="off" value="1500.00">
+          </label>
+        </div>
+
+        <details class="sub-panel" open>
+          <summary data-text="tiersSummaryTitle">2026-tilskudsgrænser (Lægemiddelstyrelsen)</summary>
+          <div class="tier-notes">
+            <p data-text="tierAdultNote">Voksen ≥ 18: 0–1.135 kr. (0 %) · 1.135–1.910 kr. (50 %) · 1.910–4.155 kr. (75 %) · 4.155–22.596 kr. (85 %) · &gt;22.596 kr. (100 %; trinsum 4.849,90 kr., annonceret loft 4.850 kr.).</p>
+            <p data-text="tierChildNote">Barn &lt; 18: 0–1.910 kr. (60 %) · 1.910–4.155 kr. (75 %) · 4.155–27.653 kr. (85 %) · &gt;27.653 kr. (100 %; trinsum 4.849,95 kr., annonceret loft 4.850 kr.).</p>
+            <p data-text="henstandNotice">Henstandsordning (BEK nr. 370/2023): Ca. 404,17 kr./md. (404 kr. afrundet; 0 % rente/gebyr, ét apotek, slutafregning ved periodens udløb).</p>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">Vejledende beregning for 2026 (Sundhedsloven §§ 146 &amp; 150). Kun tilskudsprisen tæller i CTR; frivillig prisforskel betales altid 100 % selv. Omfatter ikke CTR-C (medicinsk cannabis), kommunalt helbredstillæg, enkelttilskud (§ 145), forhøjet tilskud (§ 151), terminaltilskud (§ 148) eller udligningsbeløb (§ 149).</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Fortryd</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Hjælp, officielle kilder (DK 2026) &amp; privatliv</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body">
+      <section>
+        <h3 data-text="sourcesHeading">Officielle retskilder 2026</h3>
+        <p data-text="sourcesBody">Lægemiddelstyrelsen: Medicintilskudsgrænser 2026 (opdateret 08.12.2026; 2027-satser i PDF 02.12.2026), Det Centrale Tilskuds Register (CTR) og Tilskudspriser til medicin. Retsinformation: Bekendtgørelse af sundhedsloven (LBK nr. 896 af 05/10/2026, §§ 145–151) og Bekendtgørelse om henstandsordning (BEK nr. 370 af 02/04/2023, §§ 2–9).</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Beregningsmodel &amp; afgrænsning</h3>
+        <p data-text="assumptionsBody">Eksakt BigInt-øre-aritmetik efter officielle heltals-CTR-grænser (22.596 kr. voksen / 27.653 kr. barn &lt;18; trinsummer 4.849,90 / 4.849,95 kr. mod annonceret loft 4.850 kr.). Akkumuleret egenbetaling afrundes half-up til øre (apotekets kassesystem kan afvige ±0,01 kr. ved halve øre). Henstandsordning er et estimat med slutafregning.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Gem indtastninger lokalt på denne enhed (standard: fra)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Gem lokalt</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Slet gemte data</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Opdateringer &amp; offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Opdatér app</button>
+        <p data-text="browserUpdates">Appen tjekker automatisk for opdateringer, når du er online.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="dk-medicintilskud-offline.html" data-text="downloadOffline">Download offline-HTML</a>
+        <p data-text="downloadHelp">Gem én samlet HTML-fil, der virker 100 % uden internet.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=dk-medicintilskud" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

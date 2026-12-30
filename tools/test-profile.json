@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "丹麥 2026 處方藥 CTR 累進補助與年度自付上限（Sundhedsloven § 146 & § 150：成人 0/50/75/85/100% 門檻 1,135/1,910/4,155/22,596 kr.、未滿 18 歲 60/75/85/100% 門檻 27,653 kr.、公告上限 4,850 kr.、品牌差價 prisforskel 不計入 CTR、滾動 1 年期與跨年檢核、henstandsordning 月付估算）之丹英雙語桌機雙欄、手機觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "dk-medicintilskud-2026",
+      "name": "輸入 CTR 起算年齡、1 年期起始日與購藥日、既有 CTR 餘額、補助基準價（tilskudspris）與藥局售價，即時試算本次自付額、公費補助、距 100% 門檻剩餘額度並匯出 CSV／A4",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見本次藥局自付額、補助階梯狀態與四項關鍵 CTR 指標",
+          "fallback": "保留完整數值輸入、四組情境預設與純文字複製區",
+          "reason": "丹麥民眾於藥局櫃檯或手機快速核對 CTR 餘額、品牌差價與本次自付額"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡，下拉選單不截斷，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 2026 CTR 累進階梯、滾動一年期與 henstandsordning 月付估算"
+        }
+      ]
+    }
+  ]
+}

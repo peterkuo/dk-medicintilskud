@@ -1,0 +1,1469 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "dk-medicintilskud",
+  "cases": [
+    {
+      "id": "dk-01-adult-fresh-tier1-0pct",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-01-10",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Adult ≥18 fresh CTR 0 + 800 = 800 kr. (within 0–1,135 kr. 0% tier): OOP 800.00, subsidy 0.00; rem CTR 22,596 - 800 = 21,796.00 kr."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-01-10",
+        "priorCtrBalanceDkk": "0.00",
+        "tilskudsprisDkk": "800.00",
+        "retailPriceDkk": "800.00"
+      },
+      "expected": {
+        "newCtrOere": "80000",
+        "oopBeforeOere": "0",
+        "oopAfterOere": "80000",
+        "subsidizableOopOere": "80000",
+        "subsidyOere": "0",
+        "brandDiffOere": "0",
+        "totalPurchaseOopOere": "80000",
+        "capReached": false,
+        "remainingCtrToCapOere": "2179600",
+        "remainingOopToCapOere": "404990",
+        "nextKroneSubsidyPct": "0",
+        "isCrossYearPeriod": false
+      }
+    },
+    {
+      "id": "dk-02-adult-exact-tier1-boundary-1135",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-01-10",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "LMS S1 worked example step 1 (10.01.2026): 0 + 1,135 = 1,135 kr. at 0% -> OOP 1,135.00, subsidy 0.00, next krone 50%."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-01-10",
+        "priorCtrBalanceDkk": "0.00",
+        "tilskudsprisDkk": "1135.00",
+        "retailPriceDkk": "1135.00"
+      },
+      "expected": {
+        "newCtrOere": "113500",
+        "oopBeforeOere": "0",
+        "oopAfterOere": "113500",
+        "subsidizableOopOere": "113500",
+        "subsidyOere": "0",
+        "totalPurchaseOopOere": "113500",
+        "capReached": false,
+        "remainingCtrToCapOere": "2146100",
+        "nextKroneSubsidyPct": "50"
+      }
+    },
+    {
+      "id": "dk-03-adult-tier2-full-775-50pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-02-27",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "LMS S1 worked example step 2 (27.02.2026): 1,135 -> 1,910 (width 775 kr.) at 50% -> OOP 387.50, cum OOP 1,522.50, next krone 75%."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-02-27",
+        "priorCtrBalanceDkk": "1135.00",
+        "tilskudsprisDkk": "775.00",
+        "retailPriceDkk": "775.00"
+      },
+      "expected": {
+        "newCtrOere": "191000",
+        "oopBeforeOere": "113500",
+        "oopAfterOere": "152250",
+        "subsidizableOopOere": "38750",
+        "subsidyOere": "38750",
+        "totalPurchaseOopOere": "38750",
+        "nextKroneSubsidyPct": "75"
+      }
+    },
+    {
+      "id": "dk-04-adult-span-0-50-75-default",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Adult spanning 0%->50%->75%: 1,000 + 1,500 = 2,500 kr. OOP = 135*100% (135.00) + 775*50% (387.50) + 590*25% (147.50) = 670.00; subsidy = 830.00."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-06-15",
+        "priorCtrBalanceDkk": "1000.00",
+        "tilskudsprisDkk": "1500.00",
+        "retailPriceDkk": "1500.00"
+      },
+      "expected": {
+        "newCtrOere": "250000",
+        "oopBeforeOere": "100000",
+        "oopAfterOere": "167000",
+        "subsidizableOopOere": "67000",
+        "subsidyOere": "83000",
+        "brandDiffOere": "0",
+        "totalPurchaseOopOere": "67000",
+        "remainingCtrToCapOere": "2009600",
+        "nextKroneSubsidyPct": "75"
+      }
+    },
+    {
+      "id": "dk-05-adult-tier3-full-2245-75pct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-05-01",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "LMS S1 worked example steps 3–4: 1,910 -> 4,155 (width 2,245 kr.) at 75% -> OOP 561.25, cum OOP 2,083.75, next krone 85%."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-05-01",
+        "priorCtrBalanceDkk": "1910.00",
+        "tilskudsprisDkk": "2245.00",
+        "retailPriceDkk": "2245.00"
+      },
+      "expected": {
+        "newCtrOere": "415500",
+        "oopBeforeOere": "152250",
+        "oopAfterOere": "208375",
+        "subsidizableOopOere": "56125",
+        "subsidyOere": "168375",
+        "totalPurchaseOopOere": "56125",
+        "nextKroneSubsidyPct": "85"
+      }
+    },
+    {
+      "id": "dk-06-adult-tier4-85pct-1000",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "LMS S1 worked example step 5 (28.12.2026): 4,155 -> 5,155 (+1,000 kr.) at 85% -> OOP 150.00, subsidy 850.00, cum OOP 2,233.75."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-06-15",
+        "priorCtrBalanceDkk": "4155.00",
+        "tilskudsprisDkk": "1000.00",
+        "retailPriceDkk": "1000.00"
+      },
+      "expected": {
+        "newCtrOere": "515500",
+        "oopBeforeOere": "208375",
+        "oopAfterOere": "223375",
+        "subsidizableOopOere": "15000",
+        "subsidyOere": "85000",
+        "totalPurchaseOopOere": "15000",
+        "nextKroneSubsidyPct": "85"
+      }
+    },
+    {
+      "id": "dk-07-adult-brand-diff-lms-example-c",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "LMS S3 Tilskudspriser example C: tilskudspris 200 kr., retail 600 kr. at 50% tier -> CTR +200 = 1,335; subsidizable OOP 100 + brandDiff 400 = 500.00 kr."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-06-15",
+        "priorCtrBalanceDkk": "1135.00",
+        "tilskudsprisDkk": "200.00",
+        "retailPriceDkk": "600.00"
+      },
+      "expected": {
+        "newCtrOere": "133500",
+        "oopBeforeOere": "113500",
+        "oopAfterOere": "123500",
+        "subsidizableOopOere": "10000",
+        "subsidyOere": "10000",
+        "brandDiffOere": "40000",
+        "totalPurchaseOopOere": "50000"
+      }
+    },
+    {
+      "id": "dk-08-adult-brand-diff-lms-example-b",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "LMS S3 Tilskudspriser example B: tilskudspris 200 kr., retail 300 kr. at 50% tier -> CTR +200 = 1,335; subsidizable OOP 100 + brandDiff 100 = 200.00 kr."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-06-15",
+        "priorCtrBalanceDkk": "1135.00",
+        "tilskudsprisDkk": "200.00",
+        "retailPriceDkk": "300.00"
+      },
+      "expected": {
+        "newCtrOere": "133500",
+        "subsidizableOopOere": "10000",
+        "subsidyOere": "10000",
+        "brandDiffOere": "10000",
+        "totalPurchaseOopOere": "20000"
+      }
+    },
+    {
+      "id": "dk-09-adult-crossing-22596-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-09-20",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Adult crossing 22,596 kr. cap: prior 20,000 -> oopBefore 2,083.75 + 15,845*15% = 4,460.50; new 25,000 capped at 22,596 -> oopAfter 4,849.90; purchase OOP = 389.40, subsidy = 4,610.60."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-09-20",
+        "priorCtrBalanceDkk": "20000.00",
+        "tilskudsprisDkk": "5000.00",
+        "retailPriceDkk": "5000.00"
+      },
+      "expected": {
+        "newCtrOere": "2500000",
+        "oopBeforeOere": "446050",
+        "oopAfterOere": "484990",
+        "subsidizableOopOere": "38940",
+        "subsidyOere": "461060",
+        "brandDiffOere": "0",
+        "totalPurchaseOopOere": "38940",
+        "capReached": true,
+        "remainingCtrToCapOere": "0",
+        "remainingOopToCapOere": "0",
+        "nextKroneSubsidyPct": "100"
+      }
+    },
+    {
+      "id": "dk-10-adult-above-cap-with-brand-diff",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-10-15",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Adult past 22,596 kr. cap (25,000 + 1,200 = 26,200): subsidizable OOP 0.00, subsidy 1,200.00; voluntary brandDiff 1,450 - 1,200 = 250.00 still 100% OOP."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-10-15",
+        "priorCtrBalanceDkk": "25000.00",
+        "tilskudsprisDkk": "1200.00",
+        "retailPriceDkk": "1450.00"
+      },
+      "expected": {
+        "newCtrOere": "2620000",
+        "oopBeforeOere": "484990",
+        "oopAfterOere": "484990",
+        "subsidizableOopOere": "0",
+        "subsidyOere": "120000",
+        "brandDiffOere": "25000",
+        "totalPurchaseOopOere": "25000",
+        "capReached": true,
+        "remainingCtrToCapOere": "0"
+      }
+    },
+    {
+      "id": "dk-11-adult-cap-minus-1-oere",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-08-01",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Adult 1 øre below 22,596.00 kr. cap: 22,595.00 + 0.99 = 22,595.99; oopBefore 4,849.75, oopAfter roundHalfUp(484989.85)=4,849.90; capReached=false, remCTR=0.01."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-08-01",
+        "priorCtrBalanceDkk": "22595.00",
+        "tilskudsprisDkk": "0.99",
+        "retailPriceDkk": "0.99"
+      },
+      "expected": {
+        "newCtrOere": "2259599",
+        "oopBeforeOere": "484975",
+        "oopAfterOere": "484990",
+        "subsidizableOopOere": "15",
+        "subsidyOere": "84",
+        "capReached": false,
+        "remainingCtrToCapOere": "1",
+        "nextKroneSubsidyPct": "85"
+      }
+    },
+    {
+      "id": "dk-12-adult-cap-exact-at-22596",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-08-01",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Adult exact 22,596.00 kr. cap: 22,595.99 + 0.01 = 22,596.00; oopBefore=oopAfter=4,849.90; capReached=true, remCTR=0.00, nextKrone=100%."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-08-01",
+        "priorCtrBalanceDkk": "22595.99",
+        "tilskudsprisDkk": "0.01",
+        "retailPriceDkk": "0.01"
+      },
+      "expected": {
+        "newCtrOere": "2259600",
+        "oopBeforeOere": "484990",
+        "oopAfterOere": "484990",
+        "subsidizableOopOere": "0",
+        "subsidyOere": "1",
+        "capReached": true,
+        "remainingCtrToCapOere": "0",
+        "remainingOopToCapOere": "0",
+        "nextKroneSubsidyPct": "100"
+      }
+    },
+    {
+      "id": "dk-13-adult-cap-plus-1-oere",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-08-01",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Adult 1 øre above 22,596.00 kr. cap: 22,596.00 + 0.01 = 22,596.01; subsidizable OOP 0.00, subsidy 0.01 (100%)."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-08-01",
+        "priorCtrBalanceDkk": "22596.00",
+        "tilskudsprisDkk": "0.01",
+        "retailPriceDkk": "0.01"
+      },
+      "expected": {
+        "newCtrOere": "2259601",
+        "oopBeforeOere": "484990",
+        "oopAfterOere": "484990",
+        "subsidizableOopOere": "0",
+        "subsidyOere": "1",
+        "capReached": true,
+        "remainingCtrToCapOere": "0",
+        "nextKroneSubsidyPct": "100"
+      }
+    },
+    {
+      "id": "dk-14-child-fresh-60pct",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-03-01",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Child <18 at period start: 0 + 1,000 = 1,000 kr. at 60% subsidy (40% OOP) -> OOP 400.00, subsidy 600.00, remCTR 27,653 - 1,000 = 26,653.00."
+      ],
+      "input": {
+        "ageGroupAtStart": "child",
+        "periodStartDate": "2026-02-01",
+        "purchaseDate": "2026-03-01",
+        "priorCtrBalanceDkk": "0.00",
+        "tilskudsprisDkk": "1000.00",
+        "retailPriceDkk": "1000.00"
+      },
+      "expected": {
+        "newCtrOere": "100000",
+        "oopBeforeOere": "0",
+        "oopAfterOere": "40000",
+        "subsidizableOopOere": "40000",
+        "subsidyOere": "60000",
+        "totalPurchaseOopOere": "40000",
+        "capReached": false,
+        "remainingCtrToCapOere": "2665300",
+        "remainingOopToCapOere": "444995",
+        "nextKroneSubsidyPct": "60"
+      }
+    },
+    {
+      "id": "dk-15-child-exact-tier1-1910",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-03-15",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Child <18 exact 1,910.00 kr. tier 1 boundary: 1,910*40% = 764.00 OOP, 1,146.00 subsidy, nextKrone 75%."
+      ],
+      "input": {
+        "ageGroupAtStart": "child",
+        "periodStartDate": "2026-02-01",
+        "purchaseDate": "2026-03-15",
+        "priorCtrBalanceDkk": "0.00",
+        "tilskudsprisDkk": "1910.00",
+        "retailPriceDkk": "1910.00"
+      },
+      "expected": {
+        "newCtrOere": "191000",
+        "oopBeforeOere": "0",
+        "oopAfterOere": "76400",
+        "subsidizableOopOere": "76400",
+        "subsidyOere": "114600",
+        "nextKroneSubsidyPct": "75"
+      }
+    },
+    {
+      "id": "dk-16-child-span-60-75-85",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Child <18 spanning 60%->75%->85%: 1,500 + 3,500 = 5,000; oopBefore 600.00, oopAfter 764.00 + 561.25 + 845*15% (126.75) = 1,452.00; purchase OOP = 852.00, subsidy = 2,648.00."
+      ],
+      "input": {
+        "ageGroupAtStart": "child",
+        "periodStartDate": "2026-02-01",
+        "purchaseDate": "2026-06-15",
+        "priorCtrBalanceDkk": "1500.00",
+        "tilskudsprisDkk": "3500.00",
+        "retailPriceDkk": "3500.00"
+      },
+      "expected": {
+        "newCtrOere": "500000",
+        "oopBeforeOere": "60000",
+        "oopAfterOere": "145200",
+        "subsidizableOopOere": "85200",
+        "subsidyOere": "264800",
+        "totalPurchaseOopOere": "85200",
+        "nextKroneSubsidyPct": "85"
+      }
+    },
+    {
+      "id": "dk-17-child-exact-tier2-4155",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-04-01",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Child <18 exact 4,155.00 kr. tier 2 boundary: 1,910 -> 4,155 (+2,245) at 75% -> OOP 561.25, cum OOP 1,325.25, nextKrone 85%."
+      ],
+      "input": {
+        "ageGroupAtStart": "child",
+        "periodStartDate": "2026-02-01",
+        "purchaseDate": "2026-04-01",
+        "priorCtrBalanceDkk": "1910.00",
+        "tilskudsprisDkk": "2245.00",
+        "retailPriceDkk": "2245.00"
+      },
+      "expected": {
+        "newCtrOere": "415500",
+        "oopBeforeOere": "76400",
+        "oopAfterOere": "132525",
+        "subsidizableOopOere": "56125",
+        "subsidyOere": "168375",
+        "nextKroneSubsidyPct": "85"
+      }
+    },
+    {
+      "id": "dk-18-child-crossing-27653-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-10-01",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Child <18 crossing 27,653 kr. cap: prior 27,000 -> oopBefore 1,325.25 + 22,845*15% = 4,752.00; new 28,000 capped at 27,653 -> oopAfter 4,849.95; purchase OOP = 97.95, subsidy = 902.05."
+      ],
+      "input": {
+        "ageGroupAtStart": "child",
+        "periodStartDate": "2026-02-01",
+        "purchaseDate": "2026-10-01",
+        "priorCtrBalanceDkk": "27000.00",
+        "tilskudsprisDkk": "1000.00",
+        "retailPriceDkk": "1000.00"
+      },
+      "expected": {
+        "newCtrOere": "2800000",
+        "oopBeforeOere": "475200",
+        "oopAfterOere": "484995",
+        "subsidizableOopOere": "9795",
+        "subsidyOere": "90205",
+        "capReached": true,
+        "remainingCtrToCapOere": "0",
+        "remainingOopToCapOere": "0",
+        "nextKroneSubsidyPct": "100"
+      }
+    },
+    {
+      "id": "dk-19-child-cap-minus-1-oere",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-10-01",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Child <18 1 øre below 27,653.00 kr. cap: 27,652.00 + 0.99 = 27,652.99; oopBefore 4,849.80, oopAfter 4,849.95; capReached=false, remCTR=0.01."
+      ],
+      "input": {
+        "ageGroupAtStart": "child",
+        "periodStartDate": "2026-02-01",
+        "purchaseDate": "2026-10-01",
+        "priorCtrBalanceDkk": "27652.00",
+        "tilskudsprisDkk": "0.99",
+        "retailPriceDkk": "0.99"
+      },
+      "expected": {
+        "newCtrOere": "2765299",
+        "oopBeforeOere": "484980",
+        "oopAfterOere": "484995",
+        "subsidizableOopOere": "15",
+        "subsidyOere": "84",
+        "capReached": false,
+        "remainingCtrToCapOere": "1",
+        "nextKroneSubsidyPct": "85"
+      }
+    },
+    {
+      "id": "dk-20-child-cap-exact-at-27653",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-10-01",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Child <18 exact 27,653.00 kr. cap: 27,652.99 + 0.01 = 27,653.00; capReached=true, remCTR=0.00, nextKrone=100%."
+      ],
+      "input": {
+        "ageGroupAtStart": "child",
+        "periodStartDate": "2026-02-01",
+        "purchaseDate": "2026-10-01",
+        "priorCtrBalanceDkk": "27652.99",
+        "tilskudsprisDkk": "0.01",
+        "retailPriceDkk": "0.01"
+      },
+      "expected": {
+        "newCtrOere": "2765300",
+        "oopBeforeOere": "484995",
+        "oopAfterOere": "484995",
+        "subsidizableOopOere": "0",
+        "subsidyOere": "1",
+        "capReached": true,
+        "remainingCtrToCapOere": "0",
+        "nextKroneSubsidyPct": "100"
+      }
+    },
+    {
+      "id": "dk-21-child-cap-plus-1-oere",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-10-01",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Child <18 1 øre above 27,653.00 kr. cap: 27,653.00 + 0.01 = 27,653.01; subsidizable OOP 0.00, subsidy 0.01 (100%)."
+      ],
+      "input": {
+        "ageGroupAtStart": "child",
+        "periodStartDate": "2026-02-01",
+        "purchaseDate": "2026-10-01",
+        "priorCtrBalanceDkk": "27653.00",
+        "tilskudsprisDkk": "0.01",
+        "retailPriceDkk": "0.01"
+      },
+      "expected": {
+        "newCtrOere": "2765301",
+        "oopBeforeOere": "484995",
+        "oopAfterOere": "484995",
+        "subsidizableOopOere": "0",
+        "subsidyOere": "1",
+        "capReached": true,
+        "remainingCtrToCapOere": "0",
+        "nextKroneSubsidyPct": "100"
+      }
+    },
+    {
+      "id": "dk-22-child-above-cap-with-brand-diff",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-11-10",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Child <18 past 27,653 cap (28,000 + 500): subsidizable OOP 0.00, subsidy 500.00; brandDiff 720 - 500 = 220.00 still 100% OOP."
+      ],
+      "input": {
+        "ageGroupAtStart": "child",
+        "periodStartDate": "2026-02-01",
+        "purchaseDate": "2026-11-10",
+        "priorCtrBalanceDkk": "28000.00",
+        "tilskudsprisDkk": "500.00",
+        "retailPriceDkk": "720.00"
+      },
+      "expected": {
+        "newCtrOere": "2850000",
+        "subsidizableOopOere": "0",
+        "subsidyOere": "50000",
+        "brandDiffOere": "22000",
+        "totalPurchaseOopOere": "22000",
+        "capReached": true
+      }
+    },
+    {
+      "id": "dk-23-cross-year-2025-to-2026-active",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-03-15",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Cross-year CTR period 2025-06-01..2026-05-31, purchase 2026-03-15: 3,000 + 1,500 = 4,500 -> 1,155*25% (288.75) + 345*15% (51.75) = 340.50 OOP, 1,159.50 subsidy, isCrossYearPeriod=true."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2025-06-01",
+        "purchaseDate": "2026-03-15",
+        "priorCtrBalanceDkk": "3000.00",
+        "tilskudsprisDkk": "1500.00",
+        "retailPriceDkk": "1500.00"
+      },
+      "expected": {
+        "newCtrOere": "450000",
+        "oopBeforeOere": "179500",
+        "oopAfterOere": "213550",
+        "subsidizableOopOere": "34050",
+        "subsidyOere": "115950",
+        "isCrossYearPeriod": true
+      }
+    },
+    {
+      "id": "dk-24-cross-year-last-valid-day",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-05-31",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Last valid day of 2025-06-01 CTR period (2026-05-31): 4,155 + 200 at 85% -> OOP 30.00, subsidy 170.00, isCrossYearPeriod=true."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2025-06-01",
+        "purchaseDate": "2026-05-31",
+        "priorCtrBalanceDkk": "4155.00",
+        "tilskudsprisDkk": "200.00",
+        "retailPriceDkk": "200.00"
+      },
+      "expected": {
+        "newCtrOere": "435500",
+        "subsidizableOopOere": "3000",
+        "subsidyOere": "17000",
+        "isCrossYearPeriod": true
+      }
+    },
+    {
+      "id": "dk-25-cross-year-earliest-2025-01-02",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Earliest active 2025 periodStartDate (2025-01-02) valid on 2026-01-01: 1,910 + 400 at 75% -> OOP 100.00, subsidy 300.00, isCrossYearPeriod=true."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2025-01-02",
+        "purchaseDate": "2026-01-01",
+        "priorCtrBalanceDkk": "1910.00",
+        "tilskudsprisDkk": "400.00",
+        "retailPriceDkk": "400.00"
+      },
+      "expected": {
+        "newCtrOere": "231000",
+        "subsidizableOopOere": "10000",
+        "subsidyOere": "30000",
+        "isCrossYearPeriod": true
+      }
+    },
+    {
+      "id": "dk-26-same-year-2026-01-01-not-cross-year",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Same-year periodStartDate 2026-01-01 on 2026-01-01: 0 + 500 at 0% -> OOP 500.00, isCrossYearPeriod=false."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-01",
+        "purchaseDate": "2026-01-01",
+        "priorCtrBalanceDkk": "0.00",
+        "tilskudsprisDkk": "500.00",
+        "retailPriceDkk": "500.00"
+      },
+      "expected": {
+        "newCtrOere": "50000",
+        "subsidizableOopOere": "50000",
+        "subsidyOere": "0",
+        "isCrossYearPeriod": false
+      }
+    },
+    {
+      "id": "dk-27-half-oere-rounding-policy-3350",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Exact 0.5 øre model policy test: 4,155 + 33.50 at 15% OOP = 502.5 øre -> half-up OOP 5.03 kr., subsidy 28.47 kr.; henstandMonthlyEst = roundHalfUp(485000,12) = 404.17 kr."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-06-15",
+        "priorCtrBalanceDkk": "4155.00",
+        "tilskudsprisDkk": "33.50",
+        "retailPriceDkk": "33.50"
+      },
+      "expected": {
+        "newCtrOere": "418850",
+        "oopBeforeOere": "208375",
+        "oopAfterOere": "208878",
+        "subsidizableOopOere": "503",
+        "subsidyOere": "2847",
+        "henstandMonthlyEstOere": "40417"
+      }
+    },
+    {
+      "id": "dk-28-consecutive-small-purchases-step1",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Consecutive small purchases step 1: 4,155.00 + 10.03 = 4,165.03; 1003*15/100 = 150.45 øre -> half-up OOP 1.50 kr., subsidy 8.53 kr."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-06-15",
+        "priorCtrBalanceDkk": "4155.00",
+        "tilskudsprisDkk": "10.03",
+        "retailPriceDkk": "10.03"
+      },
+      "expected": {
+        "newCtrOere": "416503",
+        "oopBeforeOere": "208375",
+        "oopAfterOere": "208525",
+        "subsidizableOopOere": "150",
+        "subsidyOere": "853"
+      }
+    },
+    {
+      "id": "dk-29-consecutive-small-purchases-step2",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-06-16",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Consecutive small purchases step 2: 4,165.03 + 10.03 = 4,175.06; cum (2006*15/100 = 300.90) -> 3.01 - 1.50 = 1.51 kr. OOP, subsidy 8.52 kr."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-06-16",
+        "priorCtrBalanceDkk": "4165.03",
+        "tilskudsprisDkk": "10.03",
+        "retailPriceDkk": "10.03"
+      },
+      "expected": {
+        "newCtrOere": "417506",
+        "oopBeforeOere": "208525",
+        "oopAfterOere": "208676",
+        "subsidizableOopOere": "151",
+        "subsidyOere": "852"
+      }
+    },
+    {
+      "id": "dk-30-combined-single-purchase-2006",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Combined single purchase equivalent to steps 1+2: 4,155.00 + 20.06 = 4,175.06 -> OOP 3.01 kr. (= 1.50 + 1.51), subsidy 17.05 kr."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-06-15",
+        "priorCtrBalanceDkk": "4155.00",
+        "tilskudsprisDkk": "20.06",
+        "retailPriceDkk": "20.06"
+      },
+      "expected": {
+        "newCtrOere": "417506",
+        "oopBeforeOere": "208375",
+        "oopAfterOere": "208676",
+        "subsidizableOopOere": "301",
+        "subsidyOere": "1705"
+      }
+    },
+    {
+      "id": "dk-31-zero-purchase-noop",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Zero-krone purchase at prior CTR 1,500.00: oopBefore=oopAfter=1,317.50, subsidizableOop=0.00, subsidy=0.00."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-01-10",
+        "purchaseDate": "2026-06-15",
+        "priorCtrBalanceDkk": "1500.00",
+        "tilskudsprisDkk": "0.00",
+        "retailPriceDkk": "0.00"
+      },
+      "expected": {
+        "newCtrOere": "150000",
+        "oopBeforeOere": "131750",
+        "oopAfterOere": "131750",
+        "subsidizableOopOere": "0",
+        "subsidyOere": "0",
+        "totalPurchaseOopOere": "0"
+      }
+    },
+    {
+      "id": "dk-32-adult-single-massive-purchase-0-to-30000",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "dk-ctr-medicintilskud-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "Sundhedsloven-146",
+        "Sundhedsloven-150",
+        "LMS-2026-Tilskudsgraenser",
+        "BEK-370-2023"
+      ],
+      "derivation": [
+        "Single 30,000.00 kr. purchase on 2026-12-31 from 0 CTR: capped at 22,596.00 -> OOP 4,849.90, subsidy 25,150.10, capReached=true, nextKrone=100%."
+      ],
+      "input": {
+        "ageGroupAtStart": "adult",
+        "periodStartDate": "2026-12-31",
+        "purchaseDate": "2026-12-31",
+        "priorCtrBalanceDkk": "0.00",
+        "tilskudsprisDkk": "30000.00",
+        "retailPriceDkk": "30000.00"
+      },
+      "expected": {
+        "newCtrOere": "3000000",
+        "oopBeforeOere": "0",
+        "oopAfterOere": "484990",
+        "subsidizableOopOere": "484990",
+        "subsidyOere": "2515010",
+        "totalPurchaseOopOere": "484990",
+        "capReached": true,
+        "remainingCtrToCapOere": "0",
+        "nextKroneSubsidyPct": "100"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "22,596.00",
+        null
+      ],
+      "min": "0",
+      "max": "50000000",
+      "extra": [
+        [
+          "1135.00",
+          113500
+        ],
+        [
+          "22596.00",
+          2259600
+        ],
+        [
+          "27653.00",
+          2765300
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "DK-CTR-AMOUNT: Strict DKK øre parser (2 decimals, ungrouped, unsigned, 0..500,000.00)"
+    },
+    "fields": {
+      "ageGroupField": {
+        "field": "ageGroupAtStart",
+        "outputId": "ctrCapThresholdOere",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "child",
+          2765300
+        ],
+        "cases": [
+          [
+            "senior",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "Sundhedsloven § 146 stk. 2–4: Age group locked at CTR period start (adult | child)"
+      },
+      "periodStartDateField": {
+        "field": "periodStartDate",
+        "outputId": "isCrossYearPeriod",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "2025-07-01",
+          true
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "2025-01-01",
+            null
+          ],
+          [
+            "2026-02-29",
+            null
+          ],
+          [
+            "2027-01-01",
+            null
+          ]
+        ],
+        "basis": "Sundhedsloven § 146 stk. 1: Valid CTR period start date (2025-01-02..2026-12-31)"
+      },
+      "purchaseDateField": {
+        "field": "purchaseDate",
+        "outputId": "totalPurchaseOopOere",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "2026-06-15",
+          67000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "2025-12-31",
+            null
+          ],
+          [
+            "2027-01-01",
+            null
+          ],
+          [
+            "2026-01-09",
+            null
+          ]
+        ],
+        "basis": "Sundhedsloven § 146 & § 149 a: Purchase date must be in 2026 and >= periodStartDate"
+      },
+      "expiredPeriodField": {
+        "field": "purchaseDate",
+        "outputId": "totalPurchaseOopOere",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "periodStartDate": "2025-06-01",
+            "purchaseDate": "2026-05-31"
+          },
+          67000
+        ],
+        "cases": [
+          [
+            {
+              "periodStartDate": "2025-06-01",
+              "purchaseDate": "2026-06-01"
+            },
+            null
+          ],
+          [
+            {
+              "periodStartDate": "2025-06-01",
+              "purchaseDate": "2026-06-15"
+            },
+            null
+          ]
+        ],
+        "basis": "Sundhedsloven § 146 stk. 1: Purchase after 1-year CTR period expiry is rejected"
+      },
+      "priorCtrBalanceField": {
+        "field": "priorCtrBalanceDkk",
+        "outputId": "newCtrOere",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1000.00",
+          250000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ],
+          [
+            "1,000.00",
+            null
+          ]
+        ],
+        "basis": "Sundhedsloven § 146: Prior CTR balance in 0.00..500,000.00 DKK"
+      },
+      "tilskudsprisField": {
+        "field": "tilskudsprisDkk",
+        "outputId": "newCtrOere",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "tilskudsprisDkk": "500.00",
+            "retailPriceDkk": "500.00"
+          },
+          150000
+        ],
+        "cases": [
+          [
+            {
+              "tilskudsprisDkk": "-10.00",
+              "retailPriceDkk": "500.00"
+            },
+            null
+          ],
+          [
+            {
+              "tilskudsprisDkk": "",
+              "retailPriceDkk": "500.00"
+            },
+            null
+          ]
+        ],
+        "basis": "Sundhedsloven § 150: Subsidizable reference price tilskudspris >= 0"
+      },
+      "retailBelowTilskudField": {
+        "field": "retailPriceDkk",
+        "outputId": "brandDiffOere",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "tilskudsprisDkk": "200.00",
+            "retailPriceDkk": "600.00"
+          },
+          40000
+        ],
+        "cases": [
+          [
+            {
+              "tilskudsprisDkk": "200.00",
+              "retailPriceDkk": "199.99"
+            },
+            null
+          ],
+          [
+            {
+              "tilskudsprisDkk": "200.00",
+              "retailPriceDkk": "-1.00"
+            },
+            null
+          ]
+        ],
+        "basis": "Sundhedsloven § 150: Retail price cannot be below tilskudspris"
+      }
+    },
+    "boundaries": {
+      "adultTier1Boundary": {
+        "field": "tilskudsprisDkk",
+        "outputId": "subsidyOere",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "ageGroupAtStart": "adult",
+            "priorCtrBalanceDkk": "0.00",
+            "tilskudsprisDkk": "1134.00",
+            "retailPriceDkk": "1134.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "ageGroupAtStart": "adult",
+            "priorCtrBalanceDkk": "0.00",
+            "tilskudsprisDkk": "1135.00",
+            "retailPriceDkk": "1135.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "ageGroupAtStart": "adult",
+            "priorCtrBalanceDkk": "0.00",
+            "tilskudsprisDkk": "1136.00",
+            "retailPriceDkk": "1136.00"
+          },
+          50
+        ],
+        "basis": "Sundhedsloven § 146 stk. 2: Adult 0% -> 50% boundary at 1,135.00 kr."
+      },
+      "adultTier2Boundary": {
+        "field": "tilskudsprisDkk",
+        "outputId": "subsidizableOopOere",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "ageGroupAtStart": "adult",
+            "priorCtrBalanceDkk": "1900.00",
+            "tilskudsprisDkk": "10.00",
+            "retailPriceDkk": "10.00"
+          },
+          500
+        ],
+        "at": [
+          {
+            "ageGroupAtStart": "adult",
+            "priorCtrBalanceDkk": "1910.00",
+            "tilskudsprisDkk": "10.00",
+            "retailPriceDkk": "10.00"
+          },
+          250
+        ],
+        "after": [
+          {
+            "ageGroupAtStart": "adult",
+            "priorCtrBalanceDkk": "1920.00",
+            "tilskudsprisDkk": "10.00",
+            "retailPriceDkk": "10.00"
+          },
+          250
+        ],
+        "basis": "Sundhedsloven § 146 stk. 2: Adult 50% -> 75% boundary at 1,910.00 kr."
+      },
+      "adultTier3Boundary": {
+        "field": "tilskudsprisDkk",
+        "outputId": "subsidizableOopOere",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "ageGroupAtStart": "adult",
+            "priorCtrBalanceDkk": "4145.00",
+            "tilskudsprisDkk": "10.00",
+            "retailPriceDkk": "10.00"
+          },
+          250
+        ],
+        "at": [
+          {
+            "ageGroupAtStart": "adult",
+            "priorCtrBalanceDkk": "4155.00",
+            "tilskudsprisDkk": "10.00",
+            "retailPriceDkk": "10.00"
+          },
+          150
+        ],
+        "after": [
+          {
+            "ageGroupAtStart": "adult",
+            "priorCtrBalanceDkk": "4165.00",
+            "tilskudsprisDkk": "10.00",
+            "retailPriceDkk": "10.00"
+          },
+          150
+        ],
+        "basis": "Sundhedsloven § 146 stk. 2: Adult 75% -> 85% boundary at 4,155.00 kr."
+      },
+      "adultCapCtrBoundary": {
+        "field": "tilskudsprisDkk",
+        "outputId": "remainingCtrToCapOere",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "ageGroupAtStart": "adult",
+            "priorCtrBalanceDkk": "22595.00",
+            "tilskudsprisDkk": "0.99",
+            "retailPriceDkk": "0.99"
+          },
+          1
+        ],
+        "at": [
+          {
+            "ageGroupAtStart": "adult",
+            "priorCtrBalanceDkk": "22595.00",
+            "tilskudsprisDkk": "1.00",
+            "retailPriceDkk": "1.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "ageGroupAtStart": "adult",
+            "priorCtrBalanceDkk": "22596.00",
+            "tilskudsprisDkk": "0.01",
+            "retailPriceDkk": "0.01"
+          },
+          0
+        ],
+        "basis": "Sundhedsloven § 146 stk. 2: Adult 100% CTR cutoff at 22,596.00 kr. (±1 øre)"
+      },
+      "childCapCtrBoundary": {
+        "field": "tilskudsprisDkk",
+        "outputId": "remainingCtrToCapOere",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "ageGroupAtStart": "child",
+            "priorCtrBalanceDkk": "27652.00",
+            "tilskudsprisDkk": "0.99",
+            "retailPriceDkk": "0.99"
+          },
+          1
+        ],
+        "at": [
+          {
+            "ageGroupAtStart": "child",
+            "priorCtrBalanceDkk": "27652.00",
+            "tilskudsprisDkk": "1.00",
+            "retailPriceDkk": "1.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "ageGroupAtStart": "child",
+            "priorCtrBalanceDkk": "27653.00",
+            "tilskudsprisDkk": "0.01",
+            "retailPriceDkk": "0.01"
+          },
+          0
+        ],
+        "basis": "Sundhedsloven § 146 stk. 3: Child <18 100% CTR cutoff at 27,653.00 kr. (±1 øre)"
+      }
+    }
+  }
+}

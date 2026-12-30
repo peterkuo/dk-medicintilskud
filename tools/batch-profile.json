@@ -1,0 +1,89 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "DK-CTR-AMOUNT: Strict DKK øre parser (2 decimals, ungrouped, unsigned, 0..500,000.00)",
+      "regional": true
+    },
+    "ageGroupField": {
+      "kind": "field",
+      "basis": "Sundhedsloven § 146 stk. 2–4: Age group locked at CTR period start (adult | child)",
+      "regional": true
+    },
+    "periodStartDateField": {
+      "kind": "field",
+      "basis": "Sundhedsloven § 146 stk. 1: Valid CTR period start date (2025-01-02..2026-12-31)",
+      "regional": true
+    },
+    "purchaseDateField": {
+      "kind": "field",
+      "basis": "Sundhedsloven § 146 & § 149 a: Purchase date must be in 2026 and >= periodStartDate",
+      "regional": true
+    },
+    "expiredPeriodField": {
+      "kind": "field",
+      "basis": "Sundhedsloven § 146 stk. 1: Purchase after 1-year CTR period expiry is rejected",
+      "regional": true
+    },
+    "priorCtrBalanceField": {
+      "kind": "field",
+      "basis": "Sundhedsloven § 146: Prior CTR balance in 0.00..500,000.00 DKK",
+      "regional": true
+    },
+    "tilskudsprisField": {
+      "kind": "field",
+      "basis": "Sundhedsloven § 150: Subsidizable reference price tilskudspris >= 0",
+      "regional": true
+    },
+    "retailBelowTilskudField": {
+      "kind": "field",
+      "basis": "Sundhedsloven § 150: Retail price cannot be below tilskudspris",
+      "regional": true
+    },
+    "adultTier1Boundary": {
+      "kind": "boundary",
+      "basis": "Sundhedsloven § 146 stk. 2: Adult 0% -> 50% boundary at 1,135.00 kr.",
+      "regional": true
+    },
+    "adultTier2Boundary": {
+      "kind": "boundary",
+      "basis": "Sundhedsloven § 146 stk. 2: Adult 50% -> 75% boundary at 1,910.00 kr.",
+      "regional": true
+    },
+    "adultTier3Boundary": {
+      "kind": "boundary",
+      "basis": "Sundhedsloven § 146 stk. 2: Adult 75% -> 85% boundary at 4,155.00 kr.",
+      "regional": true
+    },
+    "adultCapCtrBoundary": {
+      "kind": "boundary",
+      "basis": "Sundhedsloven § 146 stk. 2: Adult 100% CTR cutoff at 22,596.00 kr. (±1 øre)",
+      "regional": true
+    },
+    "childCapCtrBoundary": {
+      "kind": "boundary",
+      "basis": "Sundhedsloven § 146 stk. 3: Child <18 100% CTR cutoff at 27,653.00 kr. (±1 øre)",
+      "regional": true
+    }
+  }
+}
