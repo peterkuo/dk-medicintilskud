@@ -90,7 +90,8 @@ const messages = {
     browserUpdates: 'Appen tjekker automatisk for opdateringer, når du er online.',
     downloadOffline: 'Download offline-HTML',
     downloadHelp: 'Gem én samlet HTML-fil, der virker 100 % uden internet.',
-    fixedVersion: 'Offline-enkeltfil · ingen eksterne forbindelser.'
+    fixedVersion: 'Offline-enkeltfil · ingen eksterne forbindelser.',
+    author: "TaiOne lyder som Taiwan. Hvis disse små værktøjer gør din dag lidt lettere, håber jeg, de bringer Taiwan lidt tættere på dit hjerte."
   },
   en: {
     appTitle: 'Denmark Medicine Subsidy & CTR',
@@ -181,7 +182,8 @@ const messages = {
     browserUpdates: 'The app checks for updates automatically when online.',
     downloadOffline: 'Download offline HTML',
     downloadHelp: 'Save a single self-contained HTML file that works 100% offline.',
-    fixedVersion: 'Single-file offline edition · zero external network calls.'
+    fixedVersion: 'Single-file offline edition · zero external network calls.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 
