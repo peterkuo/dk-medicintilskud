@@ -10,7 +10,7 @@
   <meta property="og:title" content="Medicintilskud &amp; CTR-beregner 2026 (DK · § 146)">
   <meta property="og:description" content="Eksakt BigInt-beregner for dansk medicintilskud 2026, CTR-saldo, tilskudspris vs. prisforskel og henstandsordning offline.">
   <title>Medicintilskud &amp; CTR-beregner 2026</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-eH2xDuEPE002e57Ulz2HdJjCfr8WbkV/0P3mAq6Bq6M=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-5V/TJY5WpW/jAOgRDCeZp6dCQQB0rbD+1jFHo5ripMQ=' 'sha256-xnpgEOA0zKLF9vfjVeUsLzAsjy3/Ubjo2OYVIXIJd+4=' 'sha256-yQqAgogMtR8Im9Vi74q3bnk+C585knzSMPKknUdcz9Y='; style-src 'sha256-lHV2X15WXMp0AzFTCMyYjNi10LVu5wsi3/Jmhc2YGWc='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-luc9je0aRYI/j8F5YQdE+rT6mDxNP0KHvdJsSkqMxKA=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-5V/TJY5WpW/jAOgRDCeZp6dCQQB0rbD+1jFHo5ripMQ=' 'sha256-xnpgEOA0zKLF9vfjVeUsLzAsjy3/Ubjo2OYVIXIJd+4=' 'sha256-1hSPC9b0l40bJwEv4MItPSGqXCJBwidcKbM19sByKT8='; style-src 'sha256-lHV2X15WXMp0AzFTCMyYjNi10LVu5wsi3/Jmhc2YGWc='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -898,6 +898,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         </div>
       </section>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <section class="dialog-footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
@@ -929,7 +930,7 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1025,7 +1026,8 @@ const messages = {
     downloadOffline: 'Download offline-HTML',
     downloadHelp: 'Gem én samlet HTML-fil, der virker 100 % uden internet.',
     fixedVersion: 'Offline-enkeltfil · ingen eksterne forbindelser.',
-    author: "TaiOne lyder som Taiwan. Hvis disse små værktøjer gør din dag lidt lettere, håber jeg, de bringer Taiwan lidt tættere på dit hjerte."
+    author: "TaiOne lyder som Taiwan. Hvis disse små værktøjer gør din dag lidt lettere, håber jeg, de bringer Taiwan lidt tættere på dit hjerte.",
+    shareApp: "Del denne app"
   },
   en: {
     appTitle: 'Denmark Medicine Subsidy & CTR',
@@ -1117,7 +1119,8 @@ const messages = {
     downloadOffline: 'Download offline HTML',
     downloadHelp: 'Save a single self-contained HTML file that works 100% offline.',
     fixedVersion: 'Single-file offline edition · zero external network calls.',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
@@ -9668,6 +9671,20 @@ if (typeof document !== 'undefined') {
 if (isNodeCjs) {
   module.exports = calcMod;
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>

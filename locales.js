@@ -91,7 +91,8 @@ const messages = {
     downloadOffline: 'Download offline-HTML',
     downloadHelp: 'Gem én samlet HTML-fil, der virker 100 % uden internet.',
     fixedVersion: 'Offline-enkeltfil · ingen eksterne forbindelser.',
-    author: "TaiOne lyder som Taiwan. Hvis disse små værktøjer gør din dag lidt lettere, håber jeg, de bringer Taiwan lidt tættere på dit hjerte."
+    author: "TaiOne lyder som Taiwan. Hvis disse små værktøjer gør din dag lidt lettere, håber jeg, de bringer Taiwan lidt tættere på dit hjerte.",
+    shareApp: "Del denne app"
   },
   en: {
     appTitle: 'Denmark Medicine Subsidy & CTR',
@@ -183,7 +184,8 @@ const messages = {
     downloadOffline: 'Download offline HTML',
     downloadHelp: 'Save a single self-contained HTML file that works 100% offline.',
     fixedVersion: 'Single-file offline edition · zero external network calls.',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
