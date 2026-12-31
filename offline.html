@@ -10,7 +10,7 @@
   <meta property="og:title" content="Medicintilskud &amp; CTR-beregner 2026 (DK · § 146)">
   <meta property="og:description" content="Eksakt BigInt-beregner for dansk medicintilskud 2026, CTR-saldo, tilskudspris vs. prisforskel og henstandsordning offline.">
   <title>Medicintilskud &amp; CTR-beregner 2026</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-eH2xDuEPE002e57Ulz2HdJjCfr8WbkV/0P3mAq6Bq6M=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-5V/TJY5WpW/jAOgRDCeZp6dCQQB0rbD+1jFHo5ripMQ=' 'sha256-xnpgEOA0zKLF9vfjVeUsLzAsjy3/Ubjo2OYVIXIJd+4=' 'sha256-yQqAgogMtR8Im9Vi74q3bnk+C585knzSMPKknUdcz9Y='; style-src 'sha256-pa9DStGEsjz5d45bFRjAtDmCHv4EtMz7/wO1AJbqFZM='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-eH2xDuEPE002e57Ulz2HdJjCfr8WbkV/0P3mAq6Bq6M=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-5V/TJY5WpW/jAOgRDCeZp6dCQQB0rbD+1jFHo5ripMQ=' 'sha256-xnpgEOA0zKLF9vfjVeUsLzAsjy3/Ubjo2OYVIXIJd+4=' 'sha256-yQqAgogMtR8Im9Vi74q3bnk+C585knzSMPKknUdcz9Y='; style-src 'sha256-lHV2X15WXMp0AzFTCMyYjNi10LVu5wsi3/Jmhc2YGWc='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -639,6 +639,27 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .hero-foot-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   body { padding: 0; background: #fff; }
   .top-actions, .mobile-tabs, .action-bar, .preset-row, .btn-link, .toast, .law-banner, .storage-banner { display: none !important; }
@@ -908,7 +929,7 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
